@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Game Zone</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background: linear-gradient(to bottom, #141e30, #243b55);
+    color:white;
+    padding-top:30px;
+}
+
+.section{
+    margin:30px auto;
+    background:white;
+    color:black;
+    width:320px;
+    padding:20px;
+    border-radius:15px;
+}
+
+/* TIC TAC TOE */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,80px);
+    justify-content:center;
+    gap:5px;
+    margin-top:10px;
+}
+
+.box{
+    width:80px;
+    height:80px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* BUTTON */
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎮 Game Zone</h1>
+
+<!-- TIC TAC TOE -->
+<div class="section">
+<h2>Tic Tac Toe</h2>
+
+<div class="grid">
+<button class="box" onclick="move(this)"></button>
+<button class="box" onclick="move(this)"></button>
+<button class="box" onclick="move(this)"></button>
+<button class="box" onclick="move(this)"></button>
+<button class="box" onclick="move(this)"></button>
+<button class="box" onclick="move(this)"></button>
+<button class="box" onclick="move(this)"></button>
+<button class="box" onclick="move(this)"></button>
+<button class="box" onclick="move(this)"></button>
+</div>
+
+<p id="result"></p>
+<button onclick="reset()">Reset</button>
+</div>
+
+<!-- ROCK PAPER SCISSORS -->
+<div class="section">
+<h2>Rock Paper Scissors</h2>
+
+<button onclick="play('Rock')">Rock</button>
+<button onclick="play('Paper')">Paper</button>
+<button onclick="play('Scissors')">Scissors</button>
+
+<p id="user"></p>
+<p id="computer"></p>
+<p id="winner"></p>
+</div>
+
+<script>
+
+/* TIC TAC TOE */
+let turn = "X";
+
+function move(btn){
+    if(btn.innerText !== "") return;
+
+    btn.innerText = turn;
+
+    turn = (turn === "X") ? "O" : "X";
+
+    checkWin();
+}
+
+function checkWin(){
+    const b = document.getElementsByClassName("box");
+
+    const win = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+
+    for(let w of win){
+        let a = b[w[0]].innerText;
+        let c = b[w[1]].innerText;
+        let d = b[w[2]].innerText;
+
+        if(a && a === c && a === d){
+            document.getElementById("result").innerText = a + " Wins 🎉";
+        }
+    }
+}
+
+function reset(){
+    let b = document.getElementsByClassName("box");
+    for(let i=0;i<b.length;i++){
+        b[i].innerText = "";
+    }
+    document.getElementById("result").innerText = "";
+    turn = "X";
+}
+
+/* ROCK PAPER SCISSORS */
+function play(userChoice){
+
+    let options = ["Rock","Paper","Scissors"];
+    let comp = options[Math.floor(Math.random()*3)];
+
+    document.getElementById("user").innerText = "You: " + userChoice;
+    document.getElementById("computer").innerText = "Computer: " + comp;
+
+    if(userChoice === comp){
+        document.getElementById("winner").innerText = "Draw 🤝";
+    }
+    else if(
+        (userChoice==="Rock" && comp==="Scissors") ||
+        (userChoice==="Paper" && comp==="Rock") ||
+        (userChoice==="Scissors" && comp==="Paper")
+    ){
+        document.getElementById("winner").innerText = "You Win 🎉";
+    }
+    else{
+        document.getElementById("winner").innerText = "Computer Wins 😄";
+    }
+}
+
+</script>
+
+</body>
+</html>
